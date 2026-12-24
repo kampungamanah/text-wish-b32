@@ -11,7 +11,10 @@ Entry for the make.fun bounty
 winner to `/output/entry.txt`. Scoring rewards concrete specifics
 (quoted words actually typed, a clock time, a named month, a named
 person), a contrast turn in the final clause, and a real-text length
-of at most 75 characters.
+of at most 75 characters. The one-sentence check strips quoted typed
+words and clock abbreviations (`a.m.`) before counting terminators,
+so punctuation inside the quoted text cannot masquerade as — or mask —
+a second sentence.
 
 ## Result
 

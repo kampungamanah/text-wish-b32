@@ -78,9 +78,12 @@ def score(line):
         points += 6
     else:
         points -= (len(line) - 75)
-    # One sentence only ("a.m." is a clock time, not a full stop).
-    bare = line.replace("a.m.", "").replace("p.m.", "")
-    if bare.count(".") + bare.count("!") + bare.count("?") > 2:
+    # One sentence only. Quoted typed words ('he proposed!') and
+    # clock abbreviations ("a.m.") are not sentence terminators, so
+    # strip them before counting; what remains must end exactly once.
+    bare = re.sub(r"'[^']*'", "", line)
+    bare = bare.replace("a.m.", "").replace("p.m.", "")
+    if bare.count(".") + bare.count("!") + bare.count("?") != 1:
         points -= 10
     return points, details
 
